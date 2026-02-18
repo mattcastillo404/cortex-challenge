@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# Cortex Challenge — Insurance Signup Flow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A two-step signup/quote flow for a fictional insurance company (ACME Insurance), built as a frontend coding challenge.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Category | Technology |
+|---|---|
+| Framework | React 19 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS v4 |
+| UI Components | shadcn/ui (Radix UI primitives) |
+| Animation | Motion (motion/react) |
+| Date Picker | react-day-picker + date-fns |
+| Icons | Lucide React |
+| Theming | next-themes |
 
-## React Compiler
+## Flow Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The app is a two-step multi-page-style form rendered in a split-screen layout (form on the left, hero image on the right).
 
-## Expanding the ESLint configuration
+### Step 1 — Eligibility Check
+Collects the user's **date of birth** and **ZIP code**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Birthdate can be entered via a masked text input (auto-formats to `MM/DD/YYYY`) or a calendar picker popover.
+- Validates that the user is **18 or older** and that the ZIP is exactly 5 digits.
+- Inline, on-blur validation with error messages.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Step 2 — Account Creation
+Collects **email**, **password**, and **consent checkboxes**.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Social auth buttons (Google, GitHub, Facebook, Twitter) — UI only.
+- Password visibility toggle.
+- Real-time **password strength meter** (Weak / Fair / Strong / Very Strong) based on length, character variety, and symbols.
+- Requires agreement to the Privacy Policy before submitting.
+- Animated entry transition via Motion.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Success State
+After a valid Step 2 submission, a **success card** is shown confirming the quote request.
+
+## Project Structure
+
+```
+src/
+├── assets/          # Images and SVGs
+├── components/
+│   ├── ui/          # shadcn/ui primitives (Button, Input, etc.)
+│   ├── Step1Form.tsx
+│   ├── Step2Form.tsx
+│   ├── SuccessCard.tsx
+│   ├── PasswordInput.tsx
+│   ├── PasswordStrengthMeter.tsx
+│   └── icons/
+├── hooks/
+│   ├── useStep1Form.ts
+│   └── useStep2Form.ts
+├── types/
+│   └── registration.ts
+├── utils/
+│   └── validation.ts
+└── App.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
